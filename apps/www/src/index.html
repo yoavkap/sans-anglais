@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans Anglais | A font that translates English to French</title>
+<meta name="description" content="Type in English, see French. A font that translates as you type.">
+<meta property="og:title" content="Sans Anglais">
+<meta property="og:description" content="A font that translates English to French as you type.">
+<meta property="og:image" content="https://sans-anglais.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sans Anglais. English to French.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="SansAnglais-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div class="first">
+<header><h1>Sans Anglais</h1></header>
+<main>
+  <fieldset aria-label="Font">
+    <label><input type="radio" name="font" id="geist" autocomplete="off">Geist</label>
+    <label><input type="radio" name="font" checked autocomplete="off">Sans Anglais</label>
+  </fieldset>
+  <label class="box"><textarea aria-label="Type English here" placeholder="I love you." spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></label>
+</main>
+<div class="bar"><p class="tag">A font that translates English to French as you type.</p>
+  <nav><a href="https://github.com/yoavkap/sans-anglais">Source</a><a href="SansAnglais-Regular.ttf" download>Download</a></nav>
+</div>
+</div>
+
+<section id="examples">
+  <h2>What it can do</h2>
+  <dl>
+    <div><dt>Word order</dt><dd>the black cat</dd><dd class="fr">the black cat </dd></div>
+    <div><dt>Gender</dt><dd>a small house, a small dog</dd><dd class="fr">a small house, a small dog </dd></div>
+    <div><dt>Vowels</dt><dd>I’m at the airport.</dd><dd class="fr">I’m at the airport.</dd></div>
+    <div><dt>Verbs</dt><dd>we eat, she ate</dd><dd class="fr">we eat, she ate </dd></div>
+    <div><dt>Negation</dt><dd>He doesn’t drink coffee.</dd><dd class="fr">He doesn’t drink coffee.</dd></div>
+    <div><dt>Questions</dt><dd>What do you want?</dd><dd class="fr">What do you want?</dd></div>
+    <div><dt>Expressions</dt><dd>I am hungry.</dd><dd class="fr">I am hungry.</dd></div>
+  </dl>
+</section>
+
+<section id="limits" class="two">
+  <h2>Lost in translation</h2>
+  <div>
+    <p>It knows about 15,000 English words. Everything else stays in English.</p>
+    <p>It reads one line at a time, so a sentence that wraps can lose its grammar.</p>
+    <p>It switches between “tu” and “vous” without warning.</p>
+    <p>It gets long sentences wrong.</p>
+  </div>
+</section>
+
+<section id="use" class="two">
+  <h2>Use it</h2>
+  <div>
+    <p>Install the <a href="SansAnglais-Regular.ttf" download>TTF</a> on your computer, or add the <a href="SansAnglais-Regular.woff2" download>WOFF2</a> to your site.</p>
+<pre>@font-face {
+  font-family: "Sans Anglais";
+  src: url("SansAnglais-Regular.woff2");
+}
+textarea {
+  font-family: "Sans Anglais", sans-serif;
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <p>Built on <a href="https://vercel.com/font">Geist</a> by Vercel.</p>
+  <p>Inspired by <a href="https://geist-mono-highlight.vercel.app">Geist Mono Highlight</a>. Learned from <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-fr">OPUS-MT</a> and <a href="https://tatoeba.org">Tatoeba</a> sentences.</p>
+</footer>
+<script>
+const box = document.querySelector('.box'), area = box.firstElementChild
+box.addEventListener('pointerdown', () => {
+  if (area.value || document.activeElement === area) return
+  const shown = getComputedStyle(box, '::before').content.slice(1, -1)
+  area.placeholder = ['I love you.', 'Where is the train station?', 'I don’t drink coffee.', 'Do you want a croissant?', 'She has a red car.'].find((p) => shown && p.startsWith(shown)) || area.placeholder
+  const pen = document.createElement('canvas').getContext('2d'), css = getComputedStyle(area), size = parseFloat(css.fontSize)
+  pen.font = `${size}px Display`
+  const width = pen.measureText(area.placeholder).width * 1.02, fit = Math.min(1, area.clientWidth / width)
+  area.style.setProperty('--size', size * fit + 'px'); area.style.setProperty('--half', width * fit / 2 + 'px')
+})
+addEventListener('keydown', (e) => { if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) document.querySelector('textarea').focus() })
+</script>
+</body>
+</html>
