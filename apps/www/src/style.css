@@ -1,5 +1,6 @@
 @font-face { font-family: "Sans Anglais"; src: url(SansAnglais-Regular.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: Title; src: url(title.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Fi; src: url(fi.woff2) format("woff2"); }
 @font-face { font-family: Display; src: url(display.woff2) format("woff2"); font-display: block; }
 :root { color-scheme: dark; background: #0a0a0a; color: #f4f4f4; font: 16px/1.5 "Sans Anglais", system-ui, sans-serif; font-feature-settings: "calt" 0; }
 * { box-sizing: border-box; margin: 0; }
@@ -42,6 +43,11 @@ dd.fr { color: #f4f4f4; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
 .two > div { min-width: 0; font-size: 18px; max-width: 60ch; }
 .two p + p { margin-top: 12px; }
+h3 { font: 600 20px/1.4 Display, sans-serif; margin-bottom: 6px; }
+p + h3 { margin-top: 36px; }
+.fi { display: inline-grid; place-items: center; width: 180px; height: 150px; padding-bottom: 14px; margin: 20px 0; border: 1px solid #3a3a3a; border-radius: 12px; cursor: pointer; font: 110px/1 Fi, serif; font-feature-settings: "liga" 0; user-select: none; }
+.fi:has(:checked) { font-feature-settings: "liga" 1; }
+.fi:hover, .fi:has(:focus-visible) { border-color: #8a8a8a; }
 pre { margin-top: 24px; padding: 20px; background: #161616; border-radius: 12px; font: 14px/1.6 ui-monospace, Menlo, monospace; overflow-x: auto; }
 @media (max-width: 760px) {
   .two { grid-template-columns: 1fr; }
