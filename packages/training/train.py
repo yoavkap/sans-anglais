@@ -9,8 +9,6 @@ import sys, os, time, collections
 from pathlib import Path
 import numpy as np, sacrebleu
 from engine.text import en_tokens, fr_tokens, PUNCT, ALIAS, merge
-import json
-from engine import post
 from engine.post import Elide, expand, finish, text
 from engine.paths import DATA as W, ROOT, save_model
 TAG, VOC, MINC, THETA = sys.argv[1:5] if len(sys.argv) > 4 else ("full", 15500, 6, 1)
@@ -19,7 +17,6 @@ A, B, D, DL = map(float, os.environ.get("PRI", "0.05,0.7,0.03,0.1").split(","))
 NULLP = float(os.environ.get("NULLP", "0")); CP = float(os.environ.get("CP", "0.05"))
 YOU = os.environ.get("YOU", ""); OUT = sys.argv[5] if len(sys.argv) > 5 else "model.json.gz"
 CL = int(os.environ.get("CLASSES", "300")); TIERS = 14
-gender = json.loads((W / "gender.json").read_text()); post.use(gender)
 T = [(0,0),(0,1),(1,0),(0,2),(1,1),(2,0),(0,3),(1,2),(2,1),(1,3),(2,2),(3,1),(0,4),(1,4),(2,3),(3,2),(0,5),(2,4),]
 T = [(l, r, 0) for l, r in T]
 if CL: T += [(l, r, 1) for l, r in [(0,1),(1,0),(1,1),(0,2),(2,0),(1,2),(2,1),(2,2),(0,3),(1,3),(2,3)]]
@@ -162,7 +159,7 @@ for r in C:
     t = " ".join(r).replace("*", "").split()
     for a, b in zip(t, t[1:]):
         if a == "l'": le[b] += 1
-        elif a in ("le", "la", "de", "je", "ne") and b[0] in "h": le[b] -= 1
+        elif a in ("le", "la"): le[b] -= 1
 elide = Elide(le)
 rooted = {int(X[RQ[i]]) for i in keep if RT[i] == 0}
 def decode(e):
@@ -203,5 +200,5 @@ if __name__ == "__main__":
             L, Rr = Y[q - l:q][::-1], X[q + 1:q + 1 + r]
             if cl: L, Rr = YC(L), XC(Rr)
             return (cl, L.tolist(), int(X[q]), Rr.tolist(), int(RY[i]), float(RS[i]))
-        save_model(dict(gender=gender, vocab=vocab, chunks=chunks, rules=[ctx(i) for i in keep], h=dict(le), SRC=SRC, elide={w: w in elide for c in chunks for w in c.replace("*", " ").split()}, rooted=sorted(rooted),
+        save_model(dict(vocab=vocab, chunks=chunks, rules=[ctx(i) for i in keep], h=dict(le), SRC=SRC, elide={w: w in elide for c in chunks for w in c.replace("*", " ").split()}, rooted=sorted(rooted),
             xc=xc.tolist() if CL else None, yc=yc.tolist() if CL else None), W / OUT)

@@ -12,7 +12,7 @@ try {
   await ev(`window.T=document.querySelector('textarea');T.style.fieldSizing='content';T.style.width='auto';T.style.maxWidth='none';T.style.minWidth='0';T.style.position='fixed';T.style.top='0';T.style.left='0';T.style.justifySelf='start';T.style.animation='none';T.focus();1`)
   const width = () => ev('new Promise(r=>requestAnimationFrame(()=>r(T.getBoundingClientRect().width)))')
   let bad = 0
-  for (const s of process.argv.slice(5).length ? process.argv.slice(5) : ["hello what's ", 'hello whats your name ', 'i want a red car ', "i don't eat the crust. ", "it's nice to see you ", 'where is the train station? ', 'all ', 'i am ', 'i am ready ', 'I am ready ', 'she has a big house ']) {
+  for (const s of process.argv.slice(5).length ? process.argv.slice(5) : ["hello what's ", 'hello whats your name ', 'the black cat is sleeping ', "i don't eat the crust. ", "it's nice to see you ", 'where is the train station? ', 'all ', 'i am ', 'i am ready ', 'I am ready ', 'she has a big house ']) {
     await ev("T.value='';1"); 
     for (const c of s) { await send('Input.dispatchKeyEvent', { type: 'keyDown', text: c, key: c, unmodifiedText: c }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: c }); await width() }
     const typed = await width(); if (out && s.startsWith('i am ready')) writeFileSync(out, Buffer.from((await send('Page.captureScreenshot')).data, 'base64'))

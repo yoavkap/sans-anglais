@@ -49,7 +49,7 @@
 <section id="limits" class="two">
   <h2>Lost in translation</h2>
   <div>
-    <p>It knows about 15,000 English words. Everything else stays in English.</p>
+    <p>Words it doesn’t know stay in English.</p>
     <p>It reads one line at a time, so a sentence that wraps can lose its grammar.</p>
     <p>It switches between “tu” and “vous” without warning.</p>
     <p>It gets long sentences wrong.</p>
@@ -79,7 +79,7 @@ const box = document.querySelector('.box'), area = box.firstElementChild
 box.addEventListener('pointerdown', () => {
   if (area.value || document.activeElement === area) return
   const shown = getComputedStyle(box, '::before').content.slice(1, -1)
-  area.placeholder = ['I love you.', 'Where is the train station?', 'I don’t drink coffee.', 'Do you want a croissant?', 'She has a red car.'].find((p) => shown && p.startsWith(shown)) || area.placeholder
+  area.placeholder = ['I love you.', 'Where is the train station?', 'I don’t drink coffee.', 'Do you want a croissant?', 'The black cat is sleeping.'].find((p) => shown && p.startsWith(shown)) || area.placeholder
   const pen = document.createElement('canvas').getContext('2d'), css = getComputedStyle(area), size = parseFloat(css.fontSize)
   pen.font = `${size}px Display`
   const width = pen.measureText(area.placeholder).width * 1.02, fit = Math.min(1, area.clientWidth / width)

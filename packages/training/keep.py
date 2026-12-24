@@ -9,11 +9,10 @@ import collections, math, re, sys
 from pathlib import Path
 import sacrebleu
 from engine.paths import DATA as W, ROOT, load_model, save_model
-from engine import post
 from engine.post import Elide, expand, finish, text
 from engine.text import ALIAS, en_tokens, fr_tokens, merge
 TIERS = 14
-d = load_model(sys.argv[1]); post.use(d["gender"]); S = d["SRC"]; V, C = d["vocab"], d["chunks"]
+d = load_model(sys.argv[1]); S = d["SRC"]; V, C = d["vocab"], d["chunks"]
 xc, yc = d["xc"], d["yc"]; ids = {w: i + 10 for i, w in enumerate(V)}; elide = Elide(d["h"])
 cid = {c: i + 10 for i, c in enumerate(C)}
 def decoder(rules):

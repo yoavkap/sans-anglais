@@ -6,8 +6,8 @@ A font that translates English to French as you type.
 
 **[Try it](https://sans-anglais.vercel.app)**
 
-A 75M parameter translation model, distilled into 627,000 OpenType rules. No server. No JavaScript. The text underneath stays English.
+A 75M parameter translation model, distilled into 900,000 OpenType rules. No server. No JavaScript. The text underneath stays English.
 
-44 training examples and the French spelling rules were written by hand. The rest is learned.
+The French spelling rules are written by hand. The rest is learned.
 
 Built on [Geist](https://github.com/vercel/geist-font). Learned from [OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-fr) and [Tatoeba](https://tatoeba.org) (CC BY 2.0). Inspired by [Geist Mono Highlight](https://geist-mono-highlight.vercel.app).

@@ -13,7 +13,6 @@ from fontTools.otlLib import builder
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables._g_l_y_f import Glyph
-from engine import post
 from engine.text import PUNCT, ALIAS, MERGE
 ROOT = Path(__file__).parent
 from engine.paths import DIST, MODEL, load_model
@@ -22,8 +21,7 @@ TIERS = 14
 t0 = time.time(); say = lambda *a: print("%4.0fs" % (time.time() - t0), *a, flush=True)
 DIST.mkdir(exist_ok=True)
 d = load_model(sys.argv[1] if len(sys.argv) > 1 else MODEL); OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else DIST / "SansAnglais-Regular.ttf"
-post.use(d["gender"])
-from engine.post import SHORT, SPECIAL, NOUN, ISDET, ISADJ, COP, ADV, TOF, TOM
+from engine.post import SHORT
 vocab, chunks, SRC, xc, yc = d["vocab"], d["chunks"], d["SRC"], d["xc"], d["yc"]
 rooted = set(d["rooted"]); mute = d["elide"]
 font = TTFont(ROOT / "sources/Geist-Regular.ttf", recalcTimestamp=False)
@@ -62,8 +60,7 @@ for a, b in parts.values(): (a and phrase(a)); phrase(b)
 STAR = {b: new(f"s{k}") for k, b in enumerate(stars)}
 BASE = math.isqrt(max(len(stars) - 1, 0)) + 1
 D1, D2, A1, A2 = ([new(f"{n}{k}") for k in range(BASE)] for n in ("da", "db", "ea", "eb")); SA, SB = new("sa"), new("sb")
-WS = {w: new("w." + w) for w in dict.fromkeys([*SHORT, "les", "à", "du", "des", "au", "aux", *sorted(SPECIAL), "ce_", "cet"])}
-GM, GF, HM_, HF_, EM, EF = (new(x) for x in ("gm", "gf", "pm", "pf", "em", "ef"))
+WS = {w: new("w." + w) for w in dict.fromkeys([*SHORT, "les", "à", "du", "des", "au", "aux"])}
 WE = {w: new("e." + w) for w in SHORT}
 alnum = [n for u, n in cmap.items() if chr(u).isalnum()]
 order = None
@@ -223,49 +220,25 @@ HY, PE, CO, HM = mark("-", ".g"), mark(".", ".g"), mark(",", ".g"), mark("h", ".
 def letters(t):
     out = []
     for w in t.split():
-        if w in WS and w != "ce_": out.append(WS[w]); continue
+        if w in WS: out.append(WS[w]); continue
         x = [g("’") if c == "'" else g(c) for c in w if ord(c) in cmap]
         if w[0] == "-": x[0] = HY
         elif w == ".": x = [PE]
         elif w == ",": x = [CO]
         elif w[0] == "h" and mute.get(w): x[0] = HM
         elif w[0].lower() in VOW and not mute.get(w): x[0] = mark(w[0], ".x")
-        if w in NOUN:
-            f = NOUN[w] == "f"; pro = w in ("il", "elle")
-            x = [(HF_ if f else HM_) if pro else (GF if f else GM), *x, EF if f else EM]
         out += x if w[-1] == "'" else x + ["space"]
     return out
 spelled = {n: letters(t) for t, n in plain.items()}
 order = font.getReverseGlyphMap(rebuild=True)
 multi(spelled, True)
-vw = [WS[w] for w in WS if w not in SHORT and w != "ce_" and w[0] in VOW + "h" and (mute.get(w) if w in mute else w[0] in VOW)]
+vw = [WS[w] for w in WS if w not in SHORT and w[0] in VOW + "h" and (mute.get(w) if w in mute else w[0] in VOW)]
 vow = [g(c) for c in VOW + VOW.upper() if ord(c) in cmap] + [HM, *vw] + [v[g(c)] for v in (S, B) for c in "aeiou"]
-adjs, dets = [WS[w] for w in sorted(ISADJ)], [WS[w] for w in sorted(ISDET)]; cop, adv = [WS[w] for w in COP], [WS[w] for w in ADV]
-look = vow + [GM, GF, HM_, HF_]
-kLe = single({WS["l'"]: WS["le"]}); marks = [GM, GF, HM_, HF_]
-add([rule([], [[WS["l'"]]], [vow]), rule([], [[WS["l'"]]], [marks, vow]), rule([], [[WS["l'"]]], [allx := sorted(set(cmap.values()) | set(WS.values()) | set(marks) | {v for v in special})], [(0, kLe)])])
-fm, mm = {WS[a]: WS[b] for a, b in TOF.items()}, {WS[a]: WS[b] for a, b in TOM.items()}
-mm |= {WS["ce"]: WS["ce_"], WS["cet"]: WS["ce_"], WS["cette"]: WS["ce_"]}
-kF, kM = single({**{x: x for x in adjs + dets if x not in (WS["du"], WS["au"])}, **fm}), single({**{x: x for x in adjs + dets}, **mm})
-kDu = multi({WS["du"]: [WS["de"], WS["la"]], WS["au"]: [WS["à"], WS["la"]]}); dua = [WS["du"], WS["au"]]
-norm = [x for x in dets if x not in dua]; R = []
-for k in range(3):
-    R += [rule([], [dua], [adjs] * k + [[GF]], [(0, kDu)]), rule([], [norm + adjs], [adjs] * k + [[GF]], [(0, kF)]), rule([], [norm + adjs], [adjs] * k + [[GM]], [(0, kM)])]
-for e, k in ((EF, kF), (EM, kM)):
-    s = [[e], ["space"]]
-    for a in ([], [adv]):
-        R += [rule(s + [[WS["ne"]], cop, [WS["pas"]]] + a, [adjs], [], [(0, k)]), rule(s + [cop] + a, [adjs], [], [(0, k)])]
-        R += [rule(s + [adjs, [WS["ne"]], cop, [WS["pas"]]] + a, [adjs], [], [(0, k)]), rule(s + [adjs, cop] + a, [adjs], [], [(0, k)])]
-    R.append(rule(s, [adjs], [], [(0, k)]))
-add(R)
-add([builder.buildSingleSubstSubtable({x: GONE for x in (GM, GF, HM_, HF_, EM, EF)})])
-kV = single({WS["ce_"]: WS["cet"], WS["ma"]: WS["mon"], WS["ta"]: WS["ton"], WS["sa"]: WS["son"]})
-add([rule([], [[WS[x] for x in ("ce_", "ma", "ta", "sa")]], [vow], [(0, kV)])])
 kEl = single({WS[w]: WE[w] for w in WE}); simple = [WS[w] for w in WE if w not in ("ce", "si")]
 add([rule([], [simple], [vow], [(0, kEl)]), rule([], [[WS["ce"]]], [[g(c) for c in "eéêa"] + [WS[w] for w in WS if w[0] in "eéêa" and WS[w] in vw]], [(0, kEl)]),
      rule([], [[WS["si"]]], [[g("i")], [g("l")], ["space", g("s")]], [(0, kEl)])])
 liga({(WS[a], WS[b]): WS[c] for a, b, c in [("de", "le", "du"), ("de", "les", "des"), ("à", "le", "au"), ("à", "les", "aux")]})
-def tail(w): return [g("’") if c == "'" else g(c) for c in w.rstrip("_")] + ([] if w[-1] == "'" else ["space"])
+def tail(w): return [g("’") if c == "'" else g(c) for c in w] + ([] if w[-1] == "'" else ["space"])
 multi({WS[w]: tail(w) for w in WS} | {WE[w]: [g("’") if c == "'" else g(c) for c in SHORT[w]] for w in WE}, True)
 add([rule([], [["space"]], [[HY, PE, CO]], [(0, DEL)])])
 caps = {}

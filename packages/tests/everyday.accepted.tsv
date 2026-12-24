@@ -1,19 +1,19 @@
 hello	bonjour
-hi how are you	salut comment allez-vous
+hi how are you	bonjour comment allez-vous
 hello whats your name	bonjour quel est votre nom
 my name is tom	mon nom est Tom
 nice to meet you	ravie de vous rencontrer
 good morning	bonjour
-good night	bonne nuit nuit
-see you tomorrow	à demain
+good night	bonne nuit
+see you tomorrow	a demain
 thank you very much	merci beaucoup
 youre welcome	de rien
 i love you	je t’aime
-i miss you	je manquer
+i miss you	tu me manques
 i dont know	je ne sais pas
 i dont understand	je ne comprends pas
-do you speak english	vous parlez anglais
-where are you from	d’où venez-vous
+do you speak english	parles-tu anglais
+where are you from	où venez-vous
 how old are you	quel âge avez-vous
 i am hungry	j’ai faim
 im thirsty	j’ai soif
@@ -21,11 +21,10 @@ im tired	je suis fatiguée
 i am cold	j’ai froid
 where is the bathroom	où sont les toilettes
 where is the train station	où est la gare
-how much is it	combien
+how much is it	combien coûte-t-il
 what time is it	quelle heure est-il
 can you help me	pouvez-vous m’aider
 can you help me please	pouvez-vous m’aider s’il vous plaît
-i want a red car	je veux une voiture rouge
 i want a coffee	je veux un café
 i would like a glass of water	je voudrais un verre d’eau
 the food is good	la nourriture est bonne
@@ -39,7 +38,7 @@ the little girl is playing	la petite fille joue
 this is my house	c’est ma maison
 this is my new car	c’est ma nouvelle voiture
 what are you doing	qu’est-ce que tu fais
-what do you want	qu’est-ce que voulez-vous
+what do you want	que voulez-vous
 what do you want to eat	qu’est-ce que tu veux manger
 where are you	où es-tu
 where do you live	où habitez-vous
@@ -48,7 +47,7 @@ i live in a small house	je vis dans une petite maison
 i work in a school	je travaille dans une école
 do you like music	tu aimes la musique
 i like chocolate	j’aime le chocolat
-i dont like coffee	je n’aime pas café
+i dont like coffee	je n’aime pas le café
 he doesnt drink coffee	il ne boit pas de café
 we are going to the beach tomorrow	nous allons à la plage demain
 im going to the store	je vais au magasin
@@ -61,13 +60,13 @@ he is my friend	c’est mon ami
 they are my friends	ce sont mes amis
 are you ready	êtes-vous prêt
 im ready	je suis prêt
-i need help	je dois aider
-i need a doctor	j’ai besoin d’un médecin
+i need help	j’ai besoin d’aide
+i need a doctor	j’ai besoin d’un docteur
 i lost my phone	j’ai perdu mon téléphone
 i forgot my keys	j’ai oublié mes clés
 its raining	il pleut
-its very hot today	c’est très chaud aujourd’hui
-the weather is nice	il fait beau gentil
+its very hot today	il fait très chaud aujourd’hui
+the weather is nice	le temps est beau
 have a good day	bonne journée
 happy birthday	joyeux anniversaire
 merry christmas	joyeux Noël
@@ -77,15 +76,15 @@ i am sorry	je suis désolé
 no problem	pas de problème
 of course	bien sûr
 maybe	peut-être
-i think so	je crois que oui
+i think so	je crois
 i dont think so	je ne crois pas
 do you want to eat with me	tu veux manger avec moi
 do you want to dance	tu veux danser
 can i have the menu please	je peux avoir le menu s’il vous plaît
-the bill please	le projet de loi s’il vous plaît
+the bill please	la facture s’il vous plaît
 i have two children	j’ai deux enfants
 i have a question	j’ai une question
-i have a headache	j’ai mal à la tête à la tête
+i have a headache	j’ai la tête
 its too expensive	c’est trop cher
 i want to sleep	je veux dormir
 i want to go home	je veux rentrer
@@ -99,8 +98,8 @@ she is my best friend	c’est mon meilleur ami
 i want to learn french	je veux apprendre le français
 do you love me	est-ce que tu m’aimes
 why are you sad	pourquoi es-tu triste
-who are you	qui n’est-ce pas
-when does the train leave	quand partir
+who are you	qui êtes-vous
+when does the train leave	quand train partir
 i ate an apple	j’ai mangé une pomme
 i saw a beautiful woman	j’ai vu une belle femme
 we eat bread every day	on mange du pain tous les jours
